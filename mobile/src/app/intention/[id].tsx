@@ -147,6 +147,14 @@ export default function IntentionDetail() {
             label="Log a sign for this"
             onPress={() => router.push({ pathname: '/sign/form', params: { intentionId: item.id } })}
           />
+          {item.status === 'manifested' && (
+            <Button
+              tone="outline"
+              icon="share-2"
+              label="Share this thread"
+              onPress={() => router.push({ pathname: '/intention/share', params: { id: item.id } })}
+            />
+          )}
           {item.status === 'active' && (
             <Button
               tone="inner"

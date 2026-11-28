@@ -98,7 +98,9 @@ function ThemedStack() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="survey" options={{ title: 'Quick question' }} />
         <Stack.Screen name="intention/[id]" options={{ title: '' }} />
+        <Stack.Screen name="intention/share" options={{ title: 'Share this thread' }} />
         <Stack.Screen name="sign/[id]" options={{ title: '' }} />
         <Stack.Screen name="insight/[n]" options={{ title: '' }} />
         <Stack.Screen name="patterns" options={{ title: 'Patterns' }} />

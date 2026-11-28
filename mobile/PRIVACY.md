@@ -11,6 +11,7 @@ Synchros does not collect, transmit, sell or share any of your data. Everything 
 ## What the app stores, and where
 
 - **Your journal** (intentions, signs, reflections, journey progress, settings) is stored in a database on your device. It is never sent to us or to anyone else.
+- **Your numbers and survey answers** are also stored only on your device. Synchros counts your intentions, signs, threads, streaks and Journey starts from your journal so it can show you your own numbers in Settings, and the short feedback survey is saved on your device. Nothing is sent anywhere unless you tap “Share anonymously” — and what is shared then contains only totals and your one-tap survey answer: no name, email, device details, or journal text.
 - **Vision board photos** you choose are copied into the app's private storage on your device. Synchros reads only the photos you pick; it never browses your photo library.
 - **Reminders** are scheduled locally on your device. No push notification service or server is involved.
 
@@ -23,6 +24,10 @@ Synchros does not collect, transmit, sell or share any of your data. Everything 
 ## Backups
 
 If you use **Save a backup**, the app creates a file containing your journal and hands it to your phone's share sheet. Where that file goes (Files, iCloud Drive, Google Drive, email and so on) is your choice, and that destination's own privacy policy applies. Your phone's operating system may also include app data in its own device backups, according to your device settings.
+
+## Sharing (only when you choose)
+
+Sharing a thread image makes an image from your data only when you tap **Share image**, and you choose where it goes in your phone's share sheet. Sharing your numbers or survey answers anonymously works the same way: only totals and your one-tap survey answer are shared, never your journal text. Synchros never shares anything on its own.
 
 ## Deleting your data
 

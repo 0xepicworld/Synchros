@@ -2,12 +2,15 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, Linking, StyleSheet, Switch, View } from 'react-native';
+import { Alert, StyleSheet, Switch, View } from 'react-native';
 
-import { PRIVACY_URL, SUPPORT_EMAIL } from '@/content/app-info';
+import { PRIVACY_URL } from '@/content/app-info';
 
+import { launchCounters, parseEllis } from '@/data/launch';
 import { getState, setKV, useAppState, wipeAll } from '@/data/store';
 import type { ThemePref } from '@/data/types';
+import { shareAnonymous } from '@/lib/anonymous-share';
+import { tellErik } from '@/lib/feedback';
 import { pickBackup, restoreBackup, shareBackup } from '@/lib/backup';
 import { cancelReminders, remindersSupported, scheduleDailyReminder } from '@/lib/reminders';
 import { radius, useColors } from '@/theme';
@@ -119,6 +122,29 @@ export default function Settings() {
       ],
     );
 
+  const shareNumbers = async () => {
+    setBusy('share');
+    try {
+      const r = await shareAnonymous(s);
+      if (r === 'unavailable') {
+        Alert.alert('Sharing isn’t available on this device.');
+        return;
+      }
+      setKV('ellisSharedAt', new Date().toISOString());
+      Alert.alert(
+        'Shared anonymously',
+        'Only your totals left this phone — no name, email, device details, or journal text.',
+      );
+    } catch {
+      Alert.alert('Sharing failed', 'Nothing was sent. Try again when you’re ready.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const counters = launchCounters(s);
+  const answered = !!parseEllis(s.kv.ellis);
+
   return (
     <FormBody>
       <Field
@@ -166,6 +192,35 @@ export default function Settings() {
         </View>
       )}
 
+      <Section title="Your numbers" style={{ marginTop: 4 }}>
+        <T variant="body" color="inkSoft">
+          Counted on this phone, from your journal. Nothing is sent anywhere unless you choose
+          to share it.
+        </T>
+        <View style={[styles.stats, { backgroundColor: c.surface }]}>
+          {counters.map((row) => (
+            <View key={row.key} style={styles.statRow}>
+              <T variant="body" color="inkSoft">
+                {row.label}
+              </T>
+              <T variant="bodyStrong">{row.value}</T>
+            </View>
+          ))}
+        </View>
+        <Button
+          tone="quiet"
+          icon="share-2"
+          label="Share my numbers anonymously"
+          loading={busy === 'share'}
+          onPress={shareNumbers}
+        />
+        <Button
+          tone="quiet"
+          label={answered ? 'View my survey answers' : 'Take the 30-second survey'}
+          onPress={() => router.push('/survey')}
+        />
+      </Section>
+
       <Section title="Your data" style={{ marginTop: 4 }}>
         <T variant="body" color="inkSoft">
           Your journal lives only on this phone. Save a backup file to move it to a new phone or keep it safe.
@@ -186,11 +241,7 @@ export default function Settings() {
           </View>
         </View>
         <Button tone="outline" label="Privacy policy" onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL)} />
-        <Button
-          tone="outline"
-          label="Contact support"
-          onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Synchros%20support`).catch(() => Alert.alert(SUPPORT_EMAIL))}
-        />
+        <Button tone="outline" icon="mail" label="Tell Erik" onPress={() => tellErik()} />
         <T variant="caption" color="inkSoft">
           The journey is inspired by ideas popularised in James Redfield’s novel The Celestine Prophecy. Synchros is
           not affiliated with or endorsed by the author.
@@ -205,4 +256,12 @@ export default function Settings() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   about: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: radius.card },
+  stats: { borderRadius: radius.card, paddingHorizontal: 16, paddingVertical: 6 },
+  statRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingVertical: 10,
+  },
 });

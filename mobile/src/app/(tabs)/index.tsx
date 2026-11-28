@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { insightByNumber } from '@/content/insights';
 import { currentInsight, currentStreak, signsNewest, weekSummary } from '@/data/selectors';
+import { ellisDue } from '@/data/launch';
 import { setPracticeDone, useAppState } from '@/data/store';
 import { formatLongDate, greeting } from '@/lib/dates';
 import { gutter, radius, useColors } from '@/theme';
@@ -26,6 +27,7 @@ export default function Today() {
   const stageN = currentInsight(s);
   const stage = stageN ? insightByNumber(stageN) : null;
   const practiceDone = !!s.stages.find((x) => x.insight === stageN)?.practiceDoneAt;
+  const surveyDue = useMemo(() => ellisDue(s), [s]);
 
   const name = s.kv.name ? `, ${s.kv.name}` : '';
 
@@ -63,6 +65,24 @@ export default function Today() {
           <T variant="subheading">{s.kv.liveQuestion}</T>
         </View>
       ) : null}
+
+      {surveyDue && (
+        <Section title="Help shape Synchros">
+          <View style={[styles.practice, { backgroundColor: c.surface }]}>
+            <T variant="body">
+              You’ve been using Synchros for a while now. Four quick questions — 30 seconds —
+              and your answers stay on this phone unless you choose to share them anonymously.
+            </T>
+            <Button
+              size="sm"
+              tone="inner"
+              label="Take the survey"
+              onPress={() => router.push('/survey')}
+              style={{ alignSelf: 'flex-start' }}
+            />
+          </View>
+        </Section>
+      )}
 
       {stage && stageN ? (
         <Section title="Today’s practice">

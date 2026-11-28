@@ -65,6 +65,18 @@ export type KV = {
   pattern?: string;
   liveQuestion?: string;
   themePref?: ThemePref;
+  /** ISO timestamp when the first session was completed (first intention + first sign). */
+  firstActivationAt?: string;
+  /** How the first session finished: a real sign was logged, or the example walkthrough. */
+  activationMode?: 'sign' | 'walkthrough';
+  /** Ellis survey answers, JSON-encoded. Stored on device only. See src/data/launch.ts. */
+  ellis?: string;
+  /** ISO timestamp when the Ellis survey was last dismissed (snoozed for 7 days). */
+  ellisDismissedAt?: string;
+  /** ISO timestamp when the user last shared anonymously (survey or counters). */
+  ellisSharedAt?: string;
+  /** How many times the user has shared a thread image. Counted on device only. */
+  shareCount?: string;
 };
 
 export type Tables = {
