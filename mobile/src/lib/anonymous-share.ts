@@ -52,7 +52,8 @@ export async function shareAnonymous(s: AppState): Promise<'shared' | 'unavailab
   const file = new File(Paths.cache, name);
   if (file.exists) file.delete();
   file.create();
-  file.write(text);
+  // SDK 58: File.write() is async — await it so the share sheet never opens an empty file.
+  await file.write(text);
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
   await Sharing.shareAsync(file.uri, {
     mimeType: 'text/plain',

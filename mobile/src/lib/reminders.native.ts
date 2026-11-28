@@ -1,4 +1,8 @@
 import * as Notifications from 'expo-notifications';
+// SDK 58: AndroidImportance still exists at runtime, but ESLint's
+// import/namespace rule no longer finds it on the namespace import,
+// so it must be imported by name.
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 const CHANNEL = 'daily-reminder';
@@ -34,7 +38,7 @@ export async function scheduleDailyReminder(hour: number, minute: number): Promi
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: 'Daily reminder',
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.DEFAULT,
     });
   }
   await Notifications.cancelAllScheduledNotificationsAsync();

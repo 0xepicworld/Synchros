@@ -77,7 +77,7 @@ export default function Signs() {
                   }}
                 />
               </View>
-            ) : null
+            ) : undefined
           }
           renderSectionHeader={({ section }) => (
             <View style={{ paddingTop: 20, paddingBottom: 4, backgroundColor: c.bg }}>

@@ -36,8 +36,12 @@ export default function TabsLayout() {
 /**
  * Four destinations plus one action. Logging a sign is the thing people do
  * most, at the moment it happens, so it gets the centre of the bar.
+ *
+ * SDK 58: expo-router removed `navigation` from BottomTabBarProps — the
+ * tab bar now gets `emitter` and `navigateToTab(route.key)` instead.
+ * Same behaviour: emit tabPress, navigate only if not focused and not prevented.
  */
-function TabBar({ state, navigation }: BottomTabBarProps) {
+function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const c = useColors();
   const insets = useSafeAreaInsets();
 
@@ -52,10 +56,10 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
         accessibilityState={{ selected: focused }}
         accessibilityLabel={meta.label}
         onPress={() => {
-          const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+          const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!focused && !event.defaultPrevented) {
             tap();
-            navigation.navigate(route.name);
+            navigateToTab(route.key);
           }
         }}
         style={styles.item}>

@@ -42,7 +42,8 @@ export async function shareBackup(): Promise<'shared' | 'unavailable'> {
   const file = new File(Paths.cache, name);
   if (file.exists) file.delete();
   file.create();
-  file.write(json);
+  // SDK 58: File.write() is async — await it so the share sheet never opens an empty file.
+  await file.write(json);
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
   await Sharing.shareAsync(file.uri, {
     mimeType: 'application/json',

@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { StyleSheet, TextInput, TextInputProps, View } from 'react-native';
+import { StyleSheet, TextInput, TextInputProps, View, type TextInputInstance } from 'react-native';
 
 import { font, radius, useColors } from '@/theme';
 
@@ -13,7 +13,8 @@ type Props = TextInputProps & {
   minHeight?: number;
 };
 
-export const Field = forwardRef<TextInput, Props>(function Field(
+// SDK 58 / RN 0.88 Strict TypeScript API: refs use instance types, not the component type.
+export const Field = forwardRef<TextInputInstance, Props>(function Field(
   { label, hint, error, multiline, minHeight = 120, style, ...rest },
   ref,
 ) {
