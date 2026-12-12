@@ -77,6 +77,12 @@ export type KV = {
   ellisSharedAt?: string;
   /** How many times the user has shared a thread image. Counted on device only. */
   shareCount?: string;
+  /** ISO timestamp of the last daily-path intention check-in. */
+  intentionCheckInAt?: string;
+  /** ISO timestamp of the last daily-path evening reflection. */
+  eveningReflectionAt?: string;
+  /** Text of the last evening reflection. */
+  eveningReflectionText?: string;
 };
 
 export type Tables = {

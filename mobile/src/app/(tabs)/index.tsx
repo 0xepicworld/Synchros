@@ -10,6 +10,7 @@ import { setPracticeDone, useAppState } from '@/data/store';
 import { formatLongDate, greeting } from '@/lib/dates';
 import { gutter, radius, useColors } from '@/theme';
 import { Button, IconButton } from '@/ui/button';
+import { DailyPath } from '@/ui/daily-path';
 import { Rings } from '@/ui/motif';
 import { EmptyState, SignRow } from '@/ui/rows';
 import { Screen, Section } from '@/ui/screen';
@@ -36,12 +37,14 @@ export default function Today() {
       subtitle={formatLongDate(new Date())}
       title={`${greeting()}${name}`}
       actions={<IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />}>
-      <View style={styles.hero}>
+      <DailyPath />
+
+      <View style={[styles.ringsCard, { backgroundColor: c.surface }]}>
         <Rings
           inner={week.active}
           outer={week.signs}
           threads={week.threads}
-          size={Math.min(width - gutter * 2, 380)}
+          size={Math.min(width - gutter * 2 - 32, 280)}
         />
         <T variant="small" color="inkSoft" center>
           {week.signs === 0
@@ -184,7 +187,15 @@ function Tile({
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', gap: 6, marginTop: 8 },
+  ringsCard: {
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 16,
+    borderRadius: radius.card,
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    opacity: 0.85,
+  },
   question: { marginTop: 24, borderLeftWidth: 3, paddingLeft: 14, gap: 4 },
   practice: { borderRadius: radius.card, padding: 18, gap: 12 },
   practiceHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },

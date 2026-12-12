@@ -149,3 +149,29 @@ export function patterns(s: AppState, now = new Date()) {
     activeDays: practiceDays(s).size,
   };
 }
+
+/* ---------- daily path ---------- */
+
+/**
+ * Today's five-step path, computed from real data for the local calendar day.
+ * A step is done regardless of order; the current step is the first not-done
+ * one (`currentIndex` is -1 when the path is complete).
+ */
+export function dailyPath(s: AppState, now = new Date()) {
+  const today = dayKey(now);
+  const activeIntention = intentionsByStatus(s, 'active')[0] ?? null;
+  const steps = [
+    { done: !!activeIntention },
+    { done: !!s.kv.intentionCheckInAt && dayKey(s.kv.intentionCheckInAt) === today },
+    { done: s.signs.some((x) => dayKey(x.createdAt) === today) },
+    { done: s.signs.some((x) => !!x.intentionId && dayKey(x.createdAt) === today) },
+    { done: !!s.kv.eveningReflectionAt && dayKey(s.kv.eveningReflectionAt) === today },
+  ];
+  return {
+    steps,
+    doneCount: steps.filter((x) => x.done).length,
+    currentIndex: steps.findIndex((x) => !x.done),
+    activeIntention,
+    streak: currentStreak(s, now),
+  };
+}

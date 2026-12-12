@@ -282,6 +282,19 @@ export function reopenStage(insight: number) {
   putRow('stages', { ...s, completedAt: null });
 }
 
+/* ---------- daily path ---------- */
+
+/** Marks today's intention check-in (step 2 of the daily path). */
+export function markIntentionCheckIn() {
+  setKV('intentionCheckInAt', nowIso());
+}
+
+/** Saves tonight's evening reflection (step 5 of the daily path). */
+export function saveEveningReflection(text: string) {
+  setKV('eveningReflectionText', text.trim());
+  setKV('eveningReflectionAt', nowIso());
+}
+
 /* ---------- whole-journal operations ---------- */
 
 export function exportSnapshot(): Snapshot {
